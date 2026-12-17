@@ -11,8 +11,9 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 280
-    assert "\n" not in LINE
+    # Gate: exactly one English line, 1-280 characters, no links or lists.
+    if not 1 <= len(LINE) <= 280 or "\n" in LINE or "http" in LINE:
+        raise ValueError("entry line breaks the one-line gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(LINE + "\n")
